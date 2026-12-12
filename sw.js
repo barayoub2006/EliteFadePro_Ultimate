@@ -1,4 +1,4 @@
-const CACHE = 'elitefade-ultimate-v7';
+const CACHE = 'elitefade-github-ready-v9';
 const FILES = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {}));

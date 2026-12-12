@@ -1,22 +1,40 @@
 {
-  "name": "EliteFade Pro Ultimate — 70 Features Barber Suite",
+  "id": "./index.html",
+  "name": "EliteFade Pro Ultimate",
   "short_name": "EliteFade Pro",
-  "description": "منصة الصالون المتكاملة بـ 70 ميزة مفعّلة بالكامل: نقاط الولاء، كود الإحالة، شارات العضوية، تقييم الحلاقين، معرض القصات، تذكير WhatsApp، ماسح QR حي، تذاكر PDF وتقارير CSV",
+  "description": "منصة الصالون المتكاملة للحجز والولاء الرقمي، QR و PDF وتقارير CSV",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#05070d",
   "theme_color": "#6366f1",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "assets/icon-192.svg",
+      "src": "assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "assets/icon-512.svg",
+      "src": "assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "assets/screenshot-desktop.png",
+      "sizes": "1080x640",
+      "type": "image/png",
+      "form_factor": "wide"
     }
   ]
 }
