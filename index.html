@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>EliteFade Pro Ultimate — 70 Features Active</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div id="appToast" class="toast">
+    <strong id="toastHead" style="color:#67e8f9;font-size:0.78rem;display:block">EliteFade Pro</strong>
+    <p id="toastBody" style="font-size:0.86rem;font-weight:700;margin-top:2px"></p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EF</div>
+      <div>
+        <h1 id="navSalonName" style="font-size:1.08rem;font-weight:900">EliteFade Pro Barber Lounge</h1>
+        <small id="navUserRoleBadge" style="color:var(--muted);font-size:0.74rem">يرجى تسجيل الدخول للمتابعة</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-ghost" style="padding:6px 10px;font-size:0.75rem" onclick="enableBrowserPushPermission()">
+        🔔 تفعيل الإشعارات
+      </button>
+      <div class="lang-box">
+        <button id="btnLangAr" class="active" type="button" onclick="setLang('ar')">العربية</button>
+        <button id="btnLangFr" type="button" onclick="setLang('fr')">FR</button>
+        <button id="btnLangEn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+      <button id="btnLogout" class="btn btn-rose hidden" type="button" onclick="logoutUser()">
+        🚪 خروج
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== 1. AUTH GATE ==================== -->
+    <section id="authGateSection" class="auth-screen">
+      <div style="text-align:center">
+        <span class="pill pill-accepted">SQL AUTH • 70 FEATURES</span>
+        <h2 style="font-size:1.3rem;font-weight:900;margin-top:8px">بوابة الدخول للصالون</h2>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:4px">
+          الأدمن يدخل للوحة التحكم، والزبون يدخل لبطاقته الخاصة
+        </p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabAuthLogin" class="active" type="button" onclick="switchAuthTab('login')">تسجيل الدخول (Login)</button>
+        <button id="tabAuthSignup" type="button" onclick="switchAuthTab('signup')">حساب جديد (Sign Up)</button>
+      </div>
+
+      <form id="formLogin" onsubmit="submitLogin(event)">
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="loginPhoneInput" placeholder="أدخل رقم الهاتف..." required />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPassInput" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">🔐 دخول</button>
+
+        <div style="margin-top:14px;padding:11px;border-radius:12px;background:rgba(255,255,255,0.04);font-size:0.75rem;color:var(--muted);line-height:1.6">
+          <strong style="color:#fff;display:block">حسابات الدخول الجاهزة:</strong>
+          • <strong>الأدمن (الحلاق):</strong> الهاتف <code>0550000000</code> | كلمة المرور <code>admin1234</code><br/>
+          • <strong>زبون تجريبي:</strong> الهاتف <code>0550123456</code> | كلمة المرور <code>1234</code>
+        </div>
+      </form>
+
+      <form id="formSignup" class="hidden" onsubmit="submitSignup(event)">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" id="signupNameInput" placeholder="مثال: كريم بن علي" required />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="signupPhoneInput" placeholder="0661 23 45 67" required />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="signupPassInput" placeholder="اختر كلمة مرور" required />
+        </div>
+        <div class="field">
+          <label>كود إحالة صديق (اختياري — يمنح +50 نقطة للطرفين)</label>
+          <input type="text" id="signupReferralInput" placeholder="مثال: REF-AYOUB" />
+        </div>
+        <button type="submit" class="btn btn-cyan" style="width:100%">
+          ✨ إنشاء حساب زبون جديد (0 قصات مبدئياً)
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== 2. CLIENT INTERFACE ==================== -->
+    <section id="clientDashboardSection" class="visitor-layout hidden">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- Digital Card + Membership Tier + Loyalty Points + Referral Copy -->
+        <div class="loyalty-pass">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div>
+              <h3 id="clientCardSalonName" style="font-size:1.05rem;font-weight:900">EliteFade Pro</h3>
+              <small id="clientCardLocation" style="color:var(--muted);font-size:0.75rem">Constantine</small>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span id="clientMembershipTierBadge" class="tier-badge tier-bronze">BRONZE</span>
+              <span id="clientCardCodeBadge" class="pill pill-accepted">EF-1001</span>
+            </div>
+          </div>
+
+          <div id="clientCutStatusBox" class="status-strip waiting">
+            ⏳ لم يتم تسجيل أي حلاقة بعد — بانتظار زيارتك وتأكيد الحلاق
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem">
+            <span>الأختام المؤكدة: <strong id="clientStampsFraction" style="color:#34d399">0/5</strong></span>
+            <span>نقاط الولاء: <strong id="clientPointsBadge" style="color:#fbbf24">0 pts</strong></span>
+          </div>
+
+          <div id="clientStampsGrid" class="stamps-grid"></div>
+
+          <div style="font-size:0.78rem;color:#fde68a;background:rgba(245,158,11,0.12);padding:8px 11px;border-radius:11px;margin-bottom:12px">
+            🎁 <strong>المكافأة:</strong> <span id="clientRewardText"></span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed rgba(255,255,255,0.15);padding-top:12px;gap:10px">
+            <div>
+              <strong id="clientCardOwnerName" style="display:block;font-size:0.95rem"></strong>
+              <small id="clientCardOwnerPhone" style="color:#67e8f9;font-size:0.78rem;display:block"></small>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:5px">
+                <small id="clientReferralDisplay" style="color:var(--muted);font-size:0.73rem"></small>
+                <button type="button" class="btn btn-ghost" style="padding:3px 8px;font-size:0.68rem" onclick="copyReferralCode()">
+                  📋 نسخ الكود
+                </button>
+              </div>
+            </div>
+            <div class="qr-paper">
+              <div id="clientRealQrContainer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps + Real QR PNG + Apple Wallet + Google Wallet -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <a id="btnOpenGoogleMaps" href="https://www.google.com/maps" target="_blank" rel="noopener" class="btn btn-primary">
+            📍 Google Maps (المحل)
+          </a>
+          <button type="button" class="btn btn-amber" onclick="downloadRealQrImage()">
+            🖼️ تحميل صورة QR
+          </button>
+          <button type="button" class="btn btn-apple" onclick="exportAppleWalletPass()">
+             Apple Wallet (.pkpass)
+          </button>
+          <button type="button" class="btn btn-google" onclick="exportGoogleWalletPass()">
+            G Google Wallet
+          </button>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📅 حجز موعد (الحلاق + المقعد + الخدمة)</h3>
+          </div>
+          <form onsubmit="submitClientBooking(event)">
+            <div class="field">
+              <label>اختر الحلاق المفضل</label>
+              <select id="clientBarberSelect" required></select>
+            </div>
+            <div class="field">
+              <label>اختر نوع الحلاقة (السعر محدث من الأدمن)</label>
+              <select id="clientServiceSelect" required></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:8px">
+              <div class="field">
+                <label>التاريخ</label>
+                <input type="date" id="clientBookDate" required />
+              </div>
+              <div class="field">
+                <label>الساعة</label>
+                <input type="time" id="clientBookTime" value="16:00" required />
+              </div>
+              <div class="field">
+                <label>المقعد</label>
+                <select id="clientSeatSelect"></select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-emerald" style="width:100%">
+              ✅ إرسال طلب الحجز
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="card-header">
+            <h3>🔔 إشعارات التطبيق وحالة الحجوزات</h3>
+          </div>
+          <div id="clientNotificationsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>🎫 تذكرة الحجز (PDF + QR Code) والتقييم</h3>
+            <button type="button" class="btn btn-cyan" style="padding:6px 12px;font-size:0.78rem" onclick="downloadBookingTicketPDF()">
+              📥 تحميل التذكرة PDF
+            </button>
+          </div>
+          <div id="latestTicketContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>📸 معرض قصات الشعر (Style Lookbook — حجز سريع)</h3>
+          </div>
+          <div id="clientLookbookGrid" class="lookbook-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>💈 فريق الحلاقين ومتوسط التقييمات</h3>
+          </div>
+          <div id="clientBarbersRow" class="barbers-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ADMIN (BARBER) DASHBOARD ==================== -->
+    <section id="adminDashboardSection" class="hidden">
+      <div class="kpi-row">
+        <div class="card">
+          <small style="color:var(--muted)">الزبائن المسجلون</small>
+          <h2 id="kpiClients" style="font-size:1.5rem;margin-top:4px">0</h2>
+        </div>
+        <div class="card">
+          <small style="color:var(--muted)">حجوزات معلقة</small>
+          <h2 id="kpiPendingBookings" style="font-size:1.5rem;margin-top:4px;color:#fbbf24">0</h2>
+        </div>
+        <div class="card">
+          <small style="color:var(--muted)">الحلاقات المؤكدة</small>
+          <h2 id="kpiVerifiedCuts" style="font-size:1.5rem;margin-top:4px;color:#34d399">0</h2>
+        </div>
+        <div class="card">
+          <small style="color:var(--muted)">المداخيل المؤكدة</small>
+          <h2 id="kpiRevenue" style="font-size:1.5rem;margin-top:4px;color:#67e8f9">0 DA</h2>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:6px">
+          <button type="button" class="btn btn-emerald" onclick="exportRevenueCSV()">
+            📊 تصدير Excel / CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Left Column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-header">
+              <h3>📷 ماسح كاميرا Live QR مدمج داخل لوحة الحلاق</h3>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn-cyan" onclick="startLiveQrScanner()">تشغيل الكاميرا</button>
+                <button type="button" class="btn btn-rose" onclick="stopLiveQrScanner()">إيقاف</button>
+              </div>
+            </div>
+            <div id="qrReaderViewport" class="hidden"></div>
+            <p id="qrScanResultText" style="font-size:0.82rem;color:var(--muted)">
+              امسح QR Code الزبون بالكاميرا لفك التشفير وتأكيد الحلاقة + إضافة ختم و +50 نقطة تلقائياً.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>📅 إدارة الحجوزات (قبول / رفض + اتصال + تذكير WhatsApp)</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الزبون والهاتف</th>
+                    <th>الحلاق والخدمة</th>
+                    <th>الموعد والمقعد</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>✂️ إدارة أنواع الحلاقة والأسعار</h3>
+            </div>
+            <form onsubmit="adminSaveService(event)" style="display:grid;grid-template-columns:1.4fr 1fr 0.8fr auto;gap:8px;margin-bottom:12px;align-items:end">
+              <input type="hidden" id="adminEditServiceId" />
+              <div class="field" style="margin:0">
+                <label>الخدمة</label>
+                <input type="text" id="adminSrvName" placeholder="اسم الحلاقة" required />
+              </div>
+              <div class="field" style="margin:0">
+                <label>السعر (DA)</label>
+                <input type="number" id="adminSrvPrice" min="0" step="50" placeholder="1200" required />
+              </div>
+              <div class="field" style="margin:0">
+                <label>المدة (د)</label>
+                <input type="number" id="adminSrvDuration" min="10" step="5" value="30" required />
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نوع الحلاقة</th>
+                    <th>السعر</th>
+                    <th>المدة</th>
+                    <th>تحكم</th>
+                  </tr>
+                </thead>
+                <tbody id="adminServicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-header">
+              <h3>👥 الزبائن وتأكيد إتمام الحلاقة</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الزبون والعضوية</th>
+                    <th>الأختام والنقاط</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="adminClientsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>💈 إدارة الحلاقين في الصالون</h3>
+            </div>
+            <form onsubmit="adminAddBarber(event)" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px">
+              <input type="text" id="newBarberName" placeholder="اسم الحلاق" required style="background:var(--input);border:1px solid var(--border);color:#fff;padding:8px 10px;border-radius:10px" />
+              <input type="text" id="newBarberSpec" placeholder="التخصص (Fade, Beard...)" required style="background:var(--input);border:1px solid var(--border);color:#fff;padding:8px 10px;border-radius:10px" />
+              <button type="submit" class="btn btn-cyan">+ حلاق</button>
+            </form>
+            <div id="adminBarbersList" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>⚙️ إعدادات الصالون، Google Maps والسحابة (Render/Railway)</h3>
+            </div>
+            <form onsubmit="adminSaveSettings(event)">
+              <div class="field">
+                <label>اسم الصالون</label>
+                <input type="text" id="setSalonName" required />
+              </div>
+              <div class="field">
+                <label>رابط موقع المحل على Google Maps</label>
+                <input type="url" id="setMapsUrl" required />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="field">
+                  <label>عدد المقاعد</label>
+                  <input type="number" id="setTotalSeats" min="1" max="20" required />
+                </div>
+                <div class="field">
+                  <label>عدد الأختام للمكافأة</label>
+                  <input type="number" id="setMaxStamps" min="3" max="10" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>المكافأة المجانية</label>
+                <input type="text" id="setRewardTitle" required />
+              </div>
+              <div class="field">
+                <label>رابط السيرفر السحابي (Render / Railway API URL)</label>
+                <input type="url" id="setCloudApiUrl" placeholder="https://elitefade-pro-api.onrender.com" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">💾 حفظ الإعدادات</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL 70 FEATURES (31-70 Highlighted & Active) -->
+      <div class="card" style="margin-top:18px">
+        <div class="card-header">
+          <h3>🚀 سجل الإضافات الـ 40 الجديدة + المزايا الأساسية (70 ميزة مفعّلة بالكامل)</h3>
+          <span class="pill pill-accepted">70 / 70 ACTIVE</span>
+        </div>
+        <div id="seventyFeaturesGrid" class="features-70-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
